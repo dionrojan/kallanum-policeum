@@ -25,6 +25,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { SettingsPanel } from '../components/SettingsPanel';
+import { Tilt3D } from '../components/Tilt3D';
 import { SERVER_URL } from '../services/socket';
 
 interface MultiplayerLobbyProps {
@@ -124,10 +125,10 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
     }
   };
 
-  // Entry view: clean tabbed Create / Join
+  // Entry view
   if (!roomState) {
     return (
-      <div className="max-w-xl mx-auto px-4 py-8">
+      <div className="relative z-10 max-w-xl mx-auto px-4 py-8">
         <button
           onClick={onBackHome}
           className="flex items-center gap-2 text-sm text-slate-300 hover:text-white mb-5 transition"
@@ -140,11 +141,12 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
           <div className="mb-5 p-4 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-start gap-3 text-rose-100">
             <WifiOff className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
             <div className="text-xs sm:text-sm space-y-1">
-              <div className="font-bold">Multiplayer Server Offline</div>
+              <div className="font-bold">Connecting / Server Offline</div>
               <p className="text-rose-200/85">
-                Start the backend server at{' '}
-                <code className="px-1.5 py-0.5 rounded bg-black/30">{SERVER_URL}</code>{' '}
-                to play online, or use <strong>Quick Play Solo</strong> offline.
+                Trying to reach{' '}
+                <code className="px-1.5 py-0.5 rounded bg-black/30">{SERVER_URL}</code>.
+                If hosted on Render free tier, wait ~30 seconds for wake-up, or play{' '}
+                <strong>Quick Play Solo</strong> offline.
               </p>
             </div>
           </div>
@@ -162,106 +164,107 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
           </div>
         )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6"
-        >
-          <div>
-            <h1 className="font-display text-2xl font-bold text-amber-300">
-              Online Multiplayer
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Play with 3 to 12 friends using a private room code.
-            </p>
-          </div>
-
-          {/* Simple Segmented Switch */}
-          <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-950/80 border border-white/10">
-            <button
-              type="button"
-              onClick={() => setModeTab('create')}
-              className={`py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
-                modeTab === 'create'
-                  ? 'bg-amber-400 text-slate-950 shadow'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Plus className="w-4 h-4" />
-              <span>Create Room</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setModeTab('join')}
-              className={`py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
-                modeTab === 'join'
-                  ? 'bg-indigo-500 text-white shadow'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Users className="w-4 h-4" />
-              <span>Join Room</span>
-            </button>
-          </div>
-
-          <form
-            onSubmit={modeTab === 'create' ? handleCreate : handleJoin}
-            className="space-y-4"
+        <Tilt3D intensity={5} glareOpacity={0.14} scaleOnHover={1}>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6"
           >
-            <label className="block space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                Your Nickname
-              </span>
-              <input
-                type="text"
-                maxLength={20}
-                required
-                value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-                placeholder="e.g. Karthik"
-                className="w-full px-4 py-3 rounded-xl bg-slate-950/75 border border-white/15 text-white font-semibold focus:outline-none focus:border-amber-400"
-              />
-            </label>
+            <div>
+              <h1 className="font-display text-2xl font-bold text-amber-300">
+                Online Multiplayer
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-400 mt-1">
+                Play with 3 to 12 friends using a private room code.
+              </p>
+            </div>
 
-            {modeTab === 'join' && (
+            <div className="grid grid-cols-2 p-1 rounded-2xl bg-slate-950/80 border border-white/10">
+              <button
+                type="button"
+                onClick={() => setModeTab('create')}
+                className={`py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
+                  modeTab === 'create'
+                    ? 'bg-amber-400 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Plus className="w-4 h-4" />
+                <span>Create Room</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setModeTab('join')}
+                className={`py-2.5 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
+                  modeTab === 'join'
+                    ? 'bg-indigo-500 text-white shadow'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Users className="w-4 h-4" />
+                <span>Join Room</span>
+              </button>
+            </div>
+
+            <form
+              onSubmit={modeTab === 'create' ? handleCreate : handleJoin}
+              className="space-y-4"
+            >
               <label className="block space-y-1.5">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  Room Code
+                  Your Nickname
                 </span>
                 <input
                   type="text"
-                  maxLength={8}
+                  maxLength={20}
                   required
-                  value={roomCodeInput}
-                  onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
-                  placeholder="Enter 6-letter code"
-                  className="w-full px-4 py-3 rounded-xl bg-slate-950/75 border border-white/15 text-amber-300 font-mono text-lg font-bold tracking-[0.2em] uppercase focus:outline-none focus:border-indigo-400"
+                  value={nickname}
+                  onChange={(e) => setNickname(e.target.value)}
+                  placeholder="e.g. Karthik"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/15 text-white font-semibold focus:outline-none focus:border-amber-400"
                 />
               </label>
-            )}
 
-            <button
-              type="submit"
-              disabled={
-                busy ||
-                !backendConnected ||
-                nickname.trim().length < 2 ||
-                (modeTab === 'join' && roomCodeInput.trim().length < 4)
-              }
-              className={`w-full py-4 rounded-2xl font-extrabold text-sm transition disabled:opacity-45 disabled:cursor-not-allowed ${
-                modeTab === 'create'
-                  ? 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-lg shadow-amber-500/20'
-                  : 'bg-indigo-600 hover:bg-indigo-500 text-white'
-              }`}
-            >
-              {busy
-                ? 'Connecting...'
-                : modeTab === 'create'
-                  ? 'Create Room & Get Code'
-                  : 'Join Room'}
-            </button>
-          </form>
-        </motion.div>
+              {modeTab === 'join' && (
+                <label className="block space-y-1.5">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Room Code
+                  </span>
+                  <input
+                    type="text"
+                    maxLength={8}
+                    required
+                    value={roomCodeInput}
+                    onChange={(e) => setRoomCodeInput(e.target.value.toUpperCase())}
+                    placeholder="Enter 6-letter code"
+                    className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-white/15 text-amber-300 font-mono text-lg font-bold tracking-[0.2em] uppercase focus:outline-none focus:border-indigo-400"
+                  />
+                </label>
+              )}
+
+              <button
+                type="submit"
+                disabled={
+                  busy ||
+                  !backendConnected ||
+                  nickname.trim().length < 2 ||
+                  (modeTab === 'join' && roomCodeInput.trim().length < 4)
+                }
+                className={`w-full py-4 rounded-2xl font-extrabold text-sm transition disabled:opacity-45 disabled:cursor-not-allowed ${
+                  modeTab === 'create'
+                    ? 'btn-3d-gold text-slate-950'
+                    : 'btn-3d-indigo text-white'
+                }`}
+              >
+                {busy
+                  ? 'Connecting...'
+                  : modeTab === 'create'
+                    ? 'Create Room & Get Code'
+                    : 'Join Room'}
+              </button>
+            </form>
+          </motion.div>
+        </Tilt3D>
       </div>
     );
   }
@@ -284,7 +287,7 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
       : roomState.roomCode;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 space-y-5">
+    <div className="relative z-10 max-w-4xl mx-auto px-4 py-8 space-y-5">
       {errorMessage && (
         <div className="p-4 rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-between text-rose-100 text-sm">
           <span>{errorMessage}</span>
@@ -294,80 +297,78 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
         </div>
       )}
 
-      {/* Room Code & Invite Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-      >
-        <div>
-          <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">
-            Share Room Code or Link
+      {/* 3D Room Code & Invite Header */}
+      <Tilt3D intensity={3} glareOpacity={0.12} scaleOnHover={1}>
+        <div className="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">
+              Share Room Code or Link
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5 mt-1">
+              <span className="font-mono text-3xl font-black tracking-[0.2em] text-amber-300 drop-shadow">
+                {roomState.roomCode}
+              </span>
+              <button
+                onClick={() => void copyText(roomState.roomCode, 'code')}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition"
+              >
+                {copiedType === 'code' ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>{copiedType === 'code' ? 'Copied' : 'Code'}</span>
+              </button>
+              <button
+                onClick={() => void copyText(inviteUrl, 'link')}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/30 text-xs font-bold text-indigo-100 transition"
+              >
+                {copiedType === 'link' ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Link2 className="w-3.5 h-3.5" />
+                )}
+                <span>{copiedType === 'link' ? 'Link Copied' : 'Invite Link'}</span>
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2.5 mt-1">
-            <span className="font-mono text-3xl font-black tracking-[0.2em] text-amber-300">
-              {roomState.roomCode}
-            </span>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {!isHost && (
+              <button
+                onClick={onToggleReady}
+                className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition ${
+                  me?.isReady
+                    ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-200'
+                    : 'btn-3d-gold text-slate-950'
+                }`}
+              >
+                <UserCheck className="w-4 h-4" />
+                <span>{me?.isReady ? 'Ready ✓' : 'Mark Ready'}</span>
+              </button>
+            )}
+
+            {isHost && (
+              <button
+                onClick={onStartGame}
+                disabled={!canStart}
+                className="btn-3d-gold flex items-center gap-2 px-6 py-3 rounded-xl text-slate-950 font-extrabold text-sm disabled:opacity-45 disabled:cursor-not-allowed"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                <span>Start Match</span>
+              </button>
+            )}
+
             <button
-              onClick={() => void copyText(roomState.roomCode, 'code')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white transition"
+              onClick={onLeaveRoom}
+              className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-sm font-semibold transition"
             >
-              {copiedType === 'code' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-              ) : (
-                <Copy className="w-3.5 h-3.5" />
-              )}
-              <span>{copiedType === 'code' ? 'Copied' : 'Code'}</span>
-            </button>
-            <button
-              onClick={() => void copyText(inviteUrl, 'link')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/30 text-xs font-bold text-indigo-100 transition"
-            >
-              {copiedType === 'link' ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-              ) : (
-                <Link2 className="w-3.5 h-3.5" />
-              )}
-              <span>{copiedType === 'link' ? 'Link Copied' : 'Invite Link'}</span>
+              <LogOut className="w-4 h-4" />
+              <span>Leave</span>
             </button>
           </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          {!isHost && (
-            <button
-              onClick={onToggleReady}
-              className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition ${
-                me?.isReady
-                  ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-200'
-                  : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
-              }`}
-            >
-              <UserCheck className="w-4 h-4" />
-              <span>{me?.isReady ? 'Ready ✓' : 'Mark Ready'}</span>
-            </button>
-          )}
-
-          {isHost && (
-            <button
-              onClick={onStartGame}
-              disabled={!canStart}
-              className="flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-sm disabled:opacity-45 disabled:cursor-not-allowed shadow-lg shadow-amber-500/20 transition"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              <span>Start Match</span>
-            </button>
-          )}
-
-          <button
-            onClick={onLeaveRoom}
-            className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 text-sm font-semibold transition"
-          >
-            <LogOut className="w-4 h-4" />
-            <span>Leave</span>
-          </button>
-        </div>
-      </motion.div>
+      </Tilt3D>
 
       {/* Player Roster */}
       <div className="glass-panel rounded-3xl p-6 space-y-4">
@@ -381,16 +382,19 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
           </span>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-2.5">
+        <div className="grid sm:grid-cols-2 gap-3">
           {roomState.players.map((p) => (
-            <div
+            <Tilt3D
               key={p.id}
-              className="flex items-center justify-between p-3 rounded-2xl bg-white/5 border border-white/[0.08]"
+              intensity={7}
+              glareOpacity={0.14}
+              scaleOnHover={1.015}
+              className="flex items-center justify-between p-3.5 rounded-2xl chit-surface border border-white/10"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
                   className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                    p.isConnected ? 'bg-emerald-400' : 'bg-slate-500'
+                    p.isConnected ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-slate-500'
                   }`}
                 />
                 <span className="font-bold text-white truncate">
@@ -424,7 +428,7 @@ export const MultiplayerLobby: React.FC<MultiplayerLobbyProps> = ({
                   </button>
                 )}
               </div>
-            </div>
+            </Tilt3D>
           ))}
         </div>
 

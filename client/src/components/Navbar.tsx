@@ -21,13 +21,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleMute,
 }) => {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#070914]/85 backdrop-blur-xl">
-      <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 px-3 sm:px-4 pt-3">
+      <div className="max-w-6xl mx-auto glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
         <button
           onClick={onGoHome}
           className="flex items-center gap-2.5 text-left group shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 flex items-center justify-center shadow-[0_6px_18px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:rotate-3 transition">
             <Crown className="w-5 h-5 text-slate-950" />
           </div>
           <div>
@@ -40,13 +40,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        {/* Simple, flat navigation bar */}
+        {/* Clean 3D Pill Navigation */}
         <nav className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={onGoHome}
             className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
               currentSection === 'landing'
-                ? 'bg-white/12 text-white'
+                ? 'bg-white/15 text-white shadow-inner border border-white/15'
                 : 'text-slate-300 hover:bg-white/5 hover:text-white'
             }`}
           >
@@ -58,7 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onGoSolo}
             className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
               currentSection === 'solo'
-                ? 'bg-indigo-500/25 text-indigo-200 border border-indigo-400/30'
+                ? 'bg-indigo-500/25 text-indigo-100 border border-indigo-400/40 shadow-inner'
                 : 'text-slate-300 hover:bg-white/5 hover:text-white'
             }`}
           >
@@ -70,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onGoMultiplayer}
             className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
               currentSection === 'multiplayer'
-                ? 'bg-amber-400/20 text-amber-200 border border-amber-400/35'
+                ? 'bg-amber-400/20 text-amber-200 border border-amber-400/40 shadow-inner'
                 : 'text-slate-300 hover:bg-white/5 hover:text-white'
             }`}
           >
