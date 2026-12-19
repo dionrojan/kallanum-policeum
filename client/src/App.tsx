@@ -1,6 +1,7 @@
 import React from 'react';
 import { AIDifficulty, GameSettings, RoomStatePayload } from '@kallan/shared';
 import { Navbar } from './components/Navbar';
+import { InteractiveStage } from './components/InteractiveStage';
 import { RulesModal } from './components/RulesModal';
 import { LandingPage } from './pages/LandingPage';
 import { SinglePlayerSetup } from './pages/SinglePlayerSetup';
@@ -306,7 +307,8 @@ export function App() {
         : 'landing';
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="relative min-h-screen flex flex-col">
+      <InteractiveStage />
       <Navbar
         currentSection={currentSection}
         onGoHome={handleGoHome}
@@ -317,7 +319,7 @@ export function App() {
         onToggleMute={toggleMute}
       />
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         {view === 'landing' && (
           <LandingPage
             onQuickPlaySolo={handleQuickPlaySolo}
