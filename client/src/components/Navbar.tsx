@@ -21,14 +21,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleMute,
 }) => {
   return (
-    <header className="sticky top-0 z-40 px-3 sm:px-4 pt-3">
-      <div className="max-w-6xl mx-auto glass-panel rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-40 px-4 sm:px-8 lg:px-16 pt-3">
+      <div className="w-full max-w-[1720px] mx-auto glass-panel-borderless rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
         <button
           onClick={onGoHome}
           className="flex items-center gap-2.5 text-left group shrink-0"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-600 flex items-center justify-center shadow-[0_6px_18px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:rotate-3 transition">
-            <Crown className="w-5 h-5 text-slate-950" />
+          <div
+            style={{ background: 'linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%)' }}
+            className="w-9 h-9 rounded-xl flex items-center justify-center shadow-[0_6px_18px_rgba(245,158,11,0.35)] group-hover:scale-105 group-hover:rotate-3 transition"
+          >
+            <Crown className="w-5 h-5" style={{ color: '#020617' }} />
           </div>
           <div>
             <div className="font-display font-extrabold text-sm sm:text-base tracking-wide text-amber-300">
@@ -44,9 +47,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         <nav className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={onGoHome}
+            style={
+              currentSection === 'landing'
+                ? { backgroundColor: 'rgba(255, 255, 255, 0.14)', border: '1px solid rgba(255, 255, 255, 0.16)' }
+                : undefined
+            }
             className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition ${
               currentSection === 'landing'
-                ? 'bg-white/15 text-white shadow-inner border border-white/15'
+                ? 'text-white shadow-inner'
                 : 'text-slate-300 hover:bg-white/5 hover:text-white'
             }`}
           >
@@ -80,7 +88,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenGuide}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition"
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.10)' }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 transition hover:brightness-125"
           >
             <BookOpen className="w-4 h-4 text-amber-300" />
             <span>Rules</span>
@@ -88,7 +97,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onToggleMute}
-            className="p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition"
+            style={{ backgroundColor: 'rgba(255, 255, 255, 0.06)', border: '1px solid rgba(255, 255, 255, 0.10)' }}
+            className="p-2 rounded-xl text-slate-200 transition hover:brightness-125"
             aria-label={muted ? 'Unmute sounds' : 'Mute sounds'}
             title={muted ? 'Unmute sounds' : 'Mute sounds'}
           >
