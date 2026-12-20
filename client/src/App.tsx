@@ -308,24 +308,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      {/* Hidden SVG filters for Apple-style Liquid Glass refraction & chromatic aberration (inspired by nikdelvin/liquid-glass) */}
-      <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute', overflow: 'hidden' }}>
-        <defs>
-          <filter id="liquid-glass-card" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="11" result="noise" />
-            <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
-            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="28" xChannelSelector="R" yChannelSelector="G" result="disp" />
-            {/* Subtle chromatic aberration RGB edge split */}
-            <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
-            <feOffset in="r" dx="1.5" dy="0" result="rShift" />
-            <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
-            <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
-            <feOffset in="b" dx="-1.5" dy="0" result="bShift" />
-            <feBlend in="rShift" in2="g" mode="screen" result="rg" />
-            <feBlend in="rg" in2="bShift" mode="screen" />
-          </filter>
-        </defs>
-      </svg>
+      <LiquidGlassFilter />
       <InteractiveStage />
       <Navbar
         currentSection={currentSection}
@@ -396,6 +379,28 @@ export function App() {
         initialTab="howto"
       />
     </div>
+  );
+}
+
+/** Hidden SVG filter providing Liquid Glass refraction and RGB edge split. */
+function LiquidGlassFilter() {
+  return (
+    <svg aria-hidden="true" width="0" height="0" className="absolute overflow-hidden pointer-events-none">
+      <defs>
+        <filter id="liquid-glass-card" x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="11" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="28" xChannelSelector="R" yChannelSelector="G" result="disp" />
+          <feColorMatrix in="disp" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+          <feOffset in="r" dx="1.5" dy="0" result="rShift" />
+          <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+          <feColorMatrix in="disp" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+          <feOffset in="b" dx="-1.5" dy="0" result="bShift" />
+          <feBlend in="rShift" in2="g" mode="screen" result="rg" />
+          <feBlend in="rg" in2="bShift" mode="screen" />
+        </filter>
+      </defs>
+    </svg>
   );
 }
 

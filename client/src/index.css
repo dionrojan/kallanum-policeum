@@ -24,9 +24,15 @@
   font-family: var(--font-malayalam);
 }
 
-/* Apple Liquid Glass inspired panel (frosted refraction + specular rim lighting + subtle noise grain) */
-.glass-panel {
+/* Glassmorphic Surfaces (frosted blur + specular rim + subtle grain) */
+.glass-panel,
+.glass-panel-borderless {
   position: relative;
+  backdrop-filter: blur(24px) saturate(190%) brightness(0.95);
+  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(0.95);
+}
+
+.glass-panel {
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.08) 0%,
@@ -40,12 +46,9 @@
     inset 0 -1px 0 rgba(255, 255, 255, 0.06),
     inset 1px 0 0 rgba(255, 255, 255, 0.12),
     inset 0 12px 32px rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(24px) saturate(190%) brightness(0.95);
-  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(0.95);
 }
 
 .glass-panel-borderless {
-  position: relative;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.07) 0%,
@@ -58,11 +61,8 @@
     inset 0 1px 1px rgba(255, 255, 255, 0.24),
     inset 0 -1px 1px rgba(255, 255, 255, 0.05),
     inset 0 16px 40px rgba(255, 255, 255, 0.035);
-  backdrop-filter: blur(24px) saturate(190%) brightness(0.95);
-  -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(0.95);
 }
 
-/* Fine grain noise overlay (prevents banding in frosted Liquid Glass) */
 .glass-panel::before,
 .glass-panel-borderless::before {
   content: "";
@@ -75,7 +75,6 @@
   background-size: 160px 160px;
 }
 
-/* Subtle diagonal optical specular sheen (Apple Liquid Glass highlight) */
 .glass-panel::after,
 .glass-panel-borderless::after {
   content: "";
@@ -93,6 +92,22 @@
   mix-blend-mode: screen;
 }
 
+/* Navbar & Landing explicit colors (avoids Tailwind v4 color-mix() / gradient quirks in some browsers) */
+.nav-logo-badge {
+  background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
+  color: #020617;
+}
+
+.nav-pill {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-pill-active {
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
 .hero-title-gold {
   background-image: linear-gradient(135deg, #fef3c7 0%, #fcd34d 48%, #eab308 100%);
   -webkit-background-clip: text;
@@ -100,7 +115,16 @@
   color: transparent;
 }
 
-/* Liquid Glass character tile (inspired by nikdelvin/liquid-glass — sits directly over real canvas) */
+.hero-subtitle {
+  color: #c7d2fe;
+}
+
+.hero-cta {
+  min-width: 260px;
+  height: 76px;
+}
+
+/* Liquid Glass Character Tile */
 .liquid-glass-tile {
   position: relative;
   overflow: hidden;
@@ -123,7 +147,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Chromium real optical refraction + chromatic aberration via SVG feDisplacementMap */
+/* Chromium optical refraction + chromatic aberration via SVG filter */
 @supports (backdrop-filter: url(#liquid-glass-card)) {
   .liquid-glass-tile {
     backdrop-filter: url(#liquid-glass-card) blur(2px) saturate(210%) brightness(1.05);
@@ -170,6 +194,7 @@
 
 /* Tactile 3D Extruded Buttons */
 .btn-3d-gold {
+  color: #020617;
   background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
   box-shadow:
     0 6px 0 #92400e,
@@ -195,6 +220,7 @@
 }
 
 .btn-3d-indigo {
+  color: #ffffff;
   background: linear-gradient(180deg, #6366f1 0%, #4f46e5 55%, #3730a3 100%);
   box-shadow:
     0 6px 0 #1e1b4b,
@@ -252,15 +278,4 @@
 
 .z-pop-lg {
   transform: translateZ(40px);
-}
-
-/* 3D Perspective Floor Grid */
-.cyber-grid-floor {
-  background-image:
-    linear-gradient(to right, rgba(251, 191, 36, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
-  background-size: 56px 56px;
-  transform: perspective(750px) rotateX(68deg) scale(2.1);
-  transform-origin: center top;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 45%, transparent 100%);
 }
